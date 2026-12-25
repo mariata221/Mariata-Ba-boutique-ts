@@ -41,6 +41,10 @@ function creerCarte(produit: Produit): HTMLElement {
 
   carte.append(titre, prix, bouton);
   return carte;
+  bouton.addEventListener("click", () => {
+    panier = ajouterAuPanier(panier, produit);
+    afficherPanier();
+  });
 }
 
 function afficherCatalogue(): void {
@@ -48,10 +52,31 @@ function afficherCatalogue(): void {
 }
 
 afficherCatalogue();
+afficherPanier();
 
-let essai: LignePanier[] = [];
-essai = ajouterAuPanier(essai, catalogue[0]);
-essai = ajouterAuPanier(essai, catalogue[0]);
-essai = ajouterAuPanier(essai, catalogue[2]);
-console.log(nombreArticles(essai), formatPrix(totalPanier(essai))); 
-console.log(retirerDuPanier(essai, 1).length); 
+
+
+let panier: LignePanier[] = [];
+function creerLignePanier(ligne: LignePanier): HTMLLIElement {
+  const li = document.createElement("li");
+  const sousTotal = ligne.produit.prix * ligne.quantite;
+  li.textContent = `${ligne.quantite} x ${ligne.produit.nom} : ${formatPrix(sousTotal)}`;
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.textContent = "Retirer";
+  bouton.addEventListener("click", () => {
+    panier = retirerDuPanier(panier, ligne.produit.id);
+    afficherPanier();
+  });
+
+  li.append(bouton);
+  return li;
+}
+
+// Met à jour le panier sur la page
+function afficherPanier(): void {
+  listePanier.replaceChildren(...panier.map(creerLignePanier));
+  zoneTotal.textContent = formatPrix(totalPanier(panier));
+  compteur.textContent = String(nombreArticles(panier));
+}
