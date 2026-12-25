@@ -1,5 +1,5 @@
 export type categorie = "vetements" | "chaussures" | "accessoires" | "maison" ;
-export type produit = {
+export type Produit = {
     readonly id : number ;
     nom: string ;
     prix : number ;
@@ -7,6 +7,6 @@ export type produit = {
     stock : number ;
 }
 export type lignePanier = {
-    produit : produit ;
+    produit : Produit ;
     quantite : number ;
 };
