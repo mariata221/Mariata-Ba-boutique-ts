@@ -6,7 +6,7 @@ export type Produit = {
     categorie : categorie ;
     stock : number ;
 }
-export type lignePanier = {
+export type LignePanier = {
     produit : Produit ;
     quantite : number ;
 };
