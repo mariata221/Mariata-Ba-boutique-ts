@@ -8,61 +8,56 @@
     
   </head>
   <body>
-    <header class="entete">
+  <header class="entete">
     <h1>Mini-boutique</h1>
-    <p> Panier : <span id="compteur">0</span>article(s)</p>
-    </header>
+    <p>Panier : <span id="compteur">0</span> article(s)</p>
+  </header>
 
-    <main class="page">
-      <section>
-        <div id="filtres">
-          <input type="search" id="recherche"  placeholder="Rechercher un produit">
-        </div>
-
-        <select name="" id="filtre-categorie">
-        <option value="toutes">Toutes</option>
-        <option value="vetements">Vetements</option>
-        <option value="chaussures">Chaussures</option>
-        <option value="accessoires">Accessoires</option>
-        <option value="maison">Maison</option>  
+  <main class="page">
+    <section>
+      <div class="filtres">
+        <input type="search" id="recherche" placeholder="Rechercher un produit" />
+        <select id="filtre-categorie">
+          <option value="toutes">Toutes</option>
+          <option value="vetements">Vêtements</option>
+          <option value="chaussures">Chaussures</option>
+          <option value="accessoires">Accessoires</option>
+          <option value="maison">Maison</option>
         </select>
+        <select id="tri">
+          <option value="aucun">Ordre du catalogue</option>
+          <option value="prix-croissant">Prix croissant</option>
+          <option value="prix-decroissant">Prix décroissant</option>
+          <option value="nom">Nom (A à Z)</option>
+        </select>
+      </div>
+      <div id="catalogue" class="grille"></div>
+    </section>
 
-       <div id="catalogue" class="grille">
-         
-       </div>
-       <aside class="panier">
-        <h2>Mon panier</h2>
-        <ul id="lignes-panier"></ul>
-       <form id="form-promo">
-  <input type="text" id="code-promo" placeholder="Code promo" />
-  <button type="submit">Appliquer</button>
-</form>
-<p id="message-code"></p>
-<p>Sous-total : <span id="sous-total"></span></p>
-<p>Remise : <span id="remise"></span></p>
-<p>Livraison : <span id="livraison"></span></p>
-<p class="total">Total : <strong id="total">0 F CFA</strong></p>
-        <p id="panier-vide">Votre panier est vide.</p>
-        <button type="button" id="vider">Vider le panier</button>
+    <aside class="panier">
+      <h2>Mon panier</h2>
+      <ul id="lignes-panier"></ul>
+      <p id="panier-vide">Votre panier est vide.</p>
+      <button type="button" id="vider">Vider le panier</button>
 
-       </aside>
+      <form id="form-promo">
+        <input type="text" id="code-promo" placeholder="Code promo" />
+        <button type="submit">Appliquer</button>
+      </form>
+      <p id="message-code"></p>
+      <p>Sous-total : <span id="sous-total"></span></p>
+      <p>Remise : <span id="remise"></span></p>
+      <p>Livraison : <span id="livraison"></span></p>
+      <p class="total">Total : <strong id="total">0 F CFA</strong></p>
+    </aside>
+  </main>
 
+  <footer>
+    <p>Mariata Ba 2027</p>
+  </footer>
 
-      </section>
-      <select id="tri">
-  <option value="aucun">Ordre du catalogue</option>
-  <option value="prix-croissant">Prix croissant</option>
-  <option value="prix-decroissant">Prix décroissant</option>
-  <option value="nom">Nom (A à Z)</option>
-</select>
-    
-    </main>
-    <footer>
-      <p>Mariata Ba 2027</p>
-    </footer>
-    <script type="module" src="/src/main.ts"></script>
-   
-  </body>
+  <script type="module" src="/src/main.ts"></script>
+</body>
  
   
 </html>
