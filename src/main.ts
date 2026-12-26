@@ -3,7 +3,7 @@ import { catalogue } from "./catalogue.ts";
 import { formatPrix } from "./outils.ts";
 import type { LignePanier, Produit } from "./types.ts";
 import { ajouterAuPanier, retirerDuPanier, nombreArticles, totalPanier } from "./panier.ts";
-console.log("La boutique démarre");
+
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
  const element = document.querySelector<T>(selecteur);
@@ -18,6 +18,8 @@ const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
+const messageVide = trouver<HTMLParagraphElement>("#panier-vide");
+const boutonVider = trouver<HTMLButtonElement>("#vider");
 
 function creerCarte(produit: Produit): HTMLElement {
   const carte = document.createElement("article");
@@ -70,6 +72,7 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
     panier = retirerDuPanier(panier, ligne.produit.id);
     afficherPanier();
   });
+  
 
   li.append(bouton);
   return li;
@@ -80,8 +83,11 @@ function afficherPanier(): void {
   listePanier.replaceChildren(...panier.map(creerLignePanier));
   zoneTotal.textContent = formatPrix(totalPanier(panier));
   compteur.textContent = String(nombreArticles(panier));
+    messageVide.hidden = panier.length > 0;
+  boutonVider.disabled = panier.length === 0;
 }
 afficherPanier();
+
 
 // Choisit les produits à montrer
 function produitsAffiches(): Produit[] {
@@ -110,4 +116,11 @@ function afficherCatalogue(): void {
 
 champRecherche.addEventListener("input", afficherCatalogue);
 filtreCategorie.addEventListener("change", afficherCatalogue);
+
+boutonVider.addEventListener("click", () => {
+  if (confirm("Voulez-vous vider le panier ?")) {
+    panier = [];
+    afficherPanier();
+  }
+});
 
