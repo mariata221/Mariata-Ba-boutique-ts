@@ -42,9 +42,11 @@ export function texteVersPanier(texte: string | null, catalogue: Produit[]): Lig
   if (!Array.isArray(donnees)) return [];
 
   const panier: LignePanier[] = [];
-  for (const element of donnees) {
-    const id = element?.id;
-    const quantite = element?.quantite;
+    const lignes: unknown[] = donnees;
+  for (const element of lignes) {
+    if (typeof element !== "object" || element === null) continue;
+    if (!("id" in element) || !("quantite" in element)) continue;
+    const { id, quantite } = element;
     const produit = catalogue.find((p) => p.id === id);
 
     if (!produit || produit.stock === 0) continue;

@@ -132,8 +132,10 @@ function afficherPanier(): void {
   compteur.textContent = String(nombreArticles(panier));
     messageVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
+  afficherCatalogue();
 }
 afficherPanier();
+
 
 
 // Choisit les produits à montrer
